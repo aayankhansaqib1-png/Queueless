@@ -1,0 +1,6 @@
+{
+  "name": "QueueLess",
+  "description": "Intelligent Queue Management System with live lobby display, self-service kiosk, staff counter console, and real-time wait analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

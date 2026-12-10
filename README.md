@@ -1,11 +1,30 @@
-<div align="center">
+# QueueLess
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Intelligent Queue Management System with four real-time views: **Lobby Board**, **Self-Service Kiosk**, **Counter Console**, and **Admin & Analytics**.
 
-  <h1>Built with AI Studio</h2>
+## Run Locally
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+The dev server starts on `http://localhost:3000`.
 
-</div>
+## Build & Preview
+
+```bash
+npm run build
+npm run preview
+```
+
+`npm run build` outputs the production bundle to `dist/`. Type-checking can be run with `npm run lint` (`tsc --noEmit`).
+
+## Persistence & Backend Notes
+
+QueueLess uses a preview-safe transport adapter (`src/services/queueClient.ts`) that supports both Express API storage and static browser deployment:
+
+- **Local Express server (`npm run dev` / `npm start`):** Exposes `/api/*` REST endpoints via `server.ts` and persists state locally to `.queueless-data.json` (no external database required).
+- **Static / Vercel deployment (`npm run build`):** When `/api/health` is not backed by a running Express server, QueueLess automatically falls back to browser `localStorage` (`queueless_v2`) with real-time cross-tab sync via `BroadcastChannel` (and safely migrates legacy `queueless_state_v1` data).
+
+`vercel.json` configures SPA fallback rewrites to `/index.html` while excluding `/api/*` routes.
